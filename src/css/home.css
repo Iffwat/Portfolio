@@ -627,3 +627,11 @@ footer {
 /* ===== CERTIFICATE ARCHIVE CTA ===== */
 .cert-archive-cta { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:3rem; }
 .cert-archive-cta span { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); }
+
+/* ===== CONTACT: links + form side by side ===== */
+.contact-blurb { max-width:760px; }
+.contact-grid { align-items:stretch; }
+.contact-link span { min-width:0; overflow-wrap:anywhere; }
+@media (min-width:700px) and (max-width:900px) {
+  .contact-grid { grid-template-columns:1fr 1fr; gap:1.5rem; }
+}
