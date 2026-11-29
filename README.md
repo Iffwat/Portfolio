@@ -106,8 +106,11 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 ├── project-detail.html        # Project detail page (Vite entry)
 ├── Resume.pdf                 # Linked from the site as "Resume.pdf"
 ├── src/
-│   ├── css/style.css          # Shared styles
+│   ├── css/
+│   │   ├── style.css          # Shared styles
+│   │   └── home.css           # Home page styles
 │   ├── js/
+│   │   ├── home.js            # Home page interactions (particles, cursor, sliders, ...)
 │   │   ├── main.js            # Vercel Web Analytics init
 │   │   └── analytics.js       # Vercel Web Analytics init
 │   └── assets/
