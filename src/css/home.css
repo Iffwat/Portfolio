@@ -615,3 +615,7 @@ footer {
   opacity: 0.85;
 }
 .chart-bar.animate { transform: scaleY(1); }
+
+/* ===== CERTIFICATE ARCHIVE CTA ===== */
+.cert-archive-cta { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:3rem; }
+.cert-archive-cta span { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); }

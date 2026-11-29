@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         projectDetail: resolve(__dirname, "project-detail.html"),
+        certificates: resolve(__dirname, "certificates.html"),
       },
     },
   },
