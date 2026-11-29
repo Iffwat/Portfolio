@@ -559,7 +559,7 @@ nav.scrolled {
 .contact-link-icon svg { width:18px; height:18px; }
 
 /* Keep section headings clear of the fixed nav when jumping via #anchors */
-main section[id] { scroll-margin-top:2.5rem; }
+main section[id] { scroll-margin-top:5.5rem; }
 
 /* ===== FOOTER ===== */
 footer {
@@ -629,9 +629,20 @@ footer {
 .cert-archive-cta span { font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); }
 
 /* ===== CONTACT: links + form side by side ===== */
-.contact-blurb { max-width:760px; }
-.contact-grid { align-items:stretch; }
+#contact .section-header { margin-bottom:1.75rem; }
+.contact-blurb { max-width:760px; margin-bottom:2rem; }
+.contact-grid {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+  gap:3rem;
+  align-items:stretch;
+}
+.contact-grid > .reveal { display:flex; flex-direction:column; min-width:0; }
+.contact-links { flex:1; justify-content:space-between; }
 .contact-link span { min-width:0; overflow-wrap:anywhere; }
 @media (min-width:700px) and (max-width:900px) {
-  .contact-grid { grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .contact-grid { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:1.5rem; }
+}
+@media (max-width:699px) {
+  .contact-grid { grid-template-columns:1fr; gap:2rem; }
 }
