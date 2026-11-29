@@ -104,18 +104,24 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 .
 ├── index.html                 # Home page (Vite entry)
 ├── project-detail.html        # Project detail page (Vite entry)
+├── certificates.html          # Certificate archive / showcase room (Vite entry)
 ├── Resume.pdf                 # Linked from the site as "Resume.pdf"
 ├── src/
 │   ├── css/
 │   │   ├── style.css          # Shared styles
-│   │   └── home.css           # Home page styles
+│   │   ├── home.css           # Home page styles
+│   │   └── certificates.css   # Certificate archive styles
 │   ├── js/
 │   │   ├── home.js            # Home page interactions (particles, cursor, sliders, ...)
+│   │   ├── certificates.js    # Certificate archive (filters, search, viewer)
+│   │   ├── effects.js         # Shared particles / cursor / tilt / reveal
 │   │   ├── main.js            # Vercel Web Analytics init
 │   │   └── analytics.js       # Vercel Web Analytics init
+│   ├── data/certificates.js   # Certificate list (add new certificates here)
 │   └── assets/
 │       ├── images/            # Profile photo
 │       └── icons/aws/         # AWS service icons
+├── public/certificates/       # Certificate PDFs + preview images (served as-is)
 ├── docs/                      # Source documents (not deployed)
 ├── vite.config.js
 └── package.json

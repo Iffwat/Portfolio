@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate Archive – Irsyad Iffwat</title>
+    <meta name="description" content="Certificate archive of Irsyad Iffwat – AWS Training &amp; Certification and Google Cloud credentials, with downloadable PDFs and verification links." />
+    <link rel="stylesheet" href="/src/css/style.css" />
+    <link rel="stylesheet" href="/src/css/certificates.css" />
+    <script type="module" src="/src/js/main.js"></script>
+    <script type="module" src="/src/js/analytics.js"></script>
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" id="cursor-outline" aria-hidden="true"></div>
+
+    <header>
+      <nav class="glass-panel cert-nav">
+        <a class="nav-logo hover-target" href="index.html">IRSYAD<span>();</span></a>
+        <a class="nav-back hover-target" href="index.html#certificates">&larr; Back to portfolio</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="cert-hero">
+        <div class="reveal">
+          <span class="eyebrow">Certificate Archive</span>
+          <h1>The <span class="text-gradient">Showcase Room</span></h1>
+          <p class="lead">
+            Every completed course and credential in one place, from AWS Training &amp; Certification to the
+            Google Cloud Digital Leader programme. Open any certificate to view it, download the original PDF,
+            or verify it with the issuer.
+          </p>
+        </div>
+        <div class="cert-stats reveal" id="cert-stats"></div>
+      </section>
+
+      <!-- FEATURED -->
+      <section class="section cert-section" id="featured-section">
+        <div class="section-inner">
+          <div class="section-header reveal">
+            <span class="section-num">01.</span>
+            <h2 class="section-title">Featured Credential</h2>
+            <div class="section-line"></div>
+          </div>
+          <div id="featured"></div>
+        </div>
+      </section>
+
+      <!-- ARCHIVE -->
+      <section class="section cert-section" id="archive">
+        <div class="section-inner">
+          <div class="section-header reveal">
+            <span class="section-num">02.</span>
+            <h2 class="section-title">Full Archive</h2>
+            <div class="section-line"></div>
+          </div>
+
+          <div class="cert-toolbar glass-panel reveal">
+            <div class="cert-filters" role="group" aria-label="Filter by issuer" id="cert-filters"></div>
+            <div class="cert-controls">
+              <label class="cert-search">
+                <span class="visually-hidden">Search certificates</span>
+                <input type="search" id="cert-search" placeholder="Search title or topic…" autocomplete="off" />
+              </label>
+              <label class="cert-sort">
+                <span class="visually-hidden">Sort</span>
+                <select id="cert-sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="az">A – Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <p class="cert-count" id="cert-count" aria-live="polite"></p>
+          <div class="cert-grid" id="cert-grid"></div>
+          <p class="cert-empty" id="cert-empty" hidden>No certificates match your search.</p>
+
+          <div class="cert-bundles reveal" id="cert-bundles"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-copy">&copy; 2026 Irsyad Iffwat.</span>
+      <span class="footer-copy text-gradient footer-tagline">CERTIFICATE ARCHIVE &middot; SHOWCASE ROOM</span>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <dialog class="cert-viewer" id="cert-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-inner glass-panel">
+        <button type="button" class="viewer-close hover-target" id="viewer-close" aria-label="Close">&times;</button>
+        <button type="button" class="viewer-nav prev hover-target" id="viewer-prev" aria-label="Previous certificate">&#10094;</button>
+        <button type="button" class="viewer-nav next hover-target" id="viewer-next" aria-label="Next certificate">&#10095;</button>
+        <figure class="viewer-figure">
+          <img id="viewer-img" alt="" />
+        </figure>
+        <div class="viewer-meta">
+          <span class="viewer-issuer" id="viewer-issuer"></span>
+          <h2 id="viewer-title"></h2>
+          <p class="viewer-sub" id="viewer-sub"></p>
+          <div class="viewer-topics" id="viewer-topics"></div>
+          <div class="viewer-actions" id="viewer-actions"></div>
+          <span class="viewer-pos" id="viewer-pos"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/js/certificates.js"></script>
+  </body>
+</html>
