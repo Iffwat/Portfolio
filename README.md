@@ -95,3 +95,34 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 - **GitHub:** [github.com/Iffwat](https://github.com/Iffwat)
 - **LinkedIn:** [linkedin.com/in/irsyad-iffwat](https://linkedin.com/in/irsyad-iffwat)
 - **Location:** Cyberjaya, Malaysia
+
+---
+
+## 🗂️ Project Structure
+
+```
+.
+├── index.html                 # Home page (Vite entry)
+├── project-detail.html        # Project detail page (Vite entry)
+├── Resume.pdf                 # Linked from the site as "Resume.pdf"
+├── src/
+│   ├── css/style.css          # Shared styles
+│   ├── js/
+│   │   ├── main.js            # Vercel Web Analytics init
+│   │   └── analytics.js       # Vercel Web Analytics init
+│   └── assets/
+│       ├── images/            # Profile photo
+│       └── icons/aws/         # AWS service icons
+├── docs/                      # Source documents (not deployed)
+├── vite.config.js
+└── package.json
+```
+
+## 🧑‍💻 Development
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run build     # production build -> dist/
+npm run preview   # preview the production build
+```
