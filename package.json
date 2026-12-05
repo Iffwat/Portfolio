@@ -11,9 +11,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
-  },
   "devDependencies": {
     "vite": "^8.0.13"
   }
