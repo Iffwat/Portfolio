@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="t d">
+  <title id="t">Portfolio on AWS: architecture</title>
+  <desc id="d">GitHub Actions builds the site and deploys it through a short-lived OIDC role to a private S3 bucket. Visitors reach the site through CloudFront, which reads S3 via Origin Access Control.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05080d"/>
+      <stop offset="1" stop-color="#0b0f1a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f5c4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#00f5c4"/>
+    </marker>
+    <marker id="arrowV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/>
+    </marker>
+    <style>
+      .box { fill: rgba(255,255,255,0.035); stroke: rgba(255,255,255,0.14); stroke-width: 2; }
+      .aws { stroke: rgba(0,245,196,0.45); }
+      .gh  { stroke: rgba(167,139,250,0.5); }
+      .h   { font: 700 34px 'Segoe UI', Inter, Arial, sans-serif; fill: #eef2f7; }
+      .s   { font: 400 23px 'Segoe UI', Inter, Arial, sans-serif; fill: #9aa4b2; }
+      .lane{ font: 600 20px Consolas, 'JetBrains Mono', monospace; fill: #00f5c4; letter-spacing: 4px; }
+      .laneV{ font: 600 20px Consolas, 'JetBrains Mono', monospace; fill: #a78bfa; letter-spacing: 4px; }
+      .lbl { font: 600 21px Consolas, 'JetBrains Mono', monospace; fill: #c9d1dc; }
+      .line { stroke: #00f5c4; stroke-width: 3; fill: none; }
+      .lineV{ stroke: #a78bfa; stroke-width: 3; fill: none; }
+      .dash { stroke-dasharray: 10 8; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="6" fill="url(#accent)"/>
+
+  <text x="80" y="92" class="h" style="font-size:44px">Vercel <tspan fill="#00f5c4">→</tspan> AWS</text>
+  <text x="80" y="132" class="s">Static Vite site · S3 + CloudFront · CloudFormation · keyless CI/CD</text>
+
+  <!-- AWS account boundary -->
+  <rect x="790" y="175" width="770" height="790" rx="22" fill="rgba(0,245,196,0.025)" stroke="rgba(0,245,196,0.3)" stroke-width="2" stroke-dasharray="12 10"/>
+  <text x="815" y="210" class="lane">AWS · CLOUDFORMATION STACK</text>
+
+  <!-- DEPLOY lane -->
+  <text x="80" y="225" class="laneV">DEPLOY · EVERY PUSH TO MAIN</text>
+
+  <rect x="80" y="250" width="290" height="150" rx="16" class="box gh"/>
+  <text x="105" y="315" class="h">GitHub</text>
+  <text x="105" y="355" class="s">Iffwat/Portfolio</text>
+
+  <rect x="450" y="250" width="290" height="150" rx="16" class="box gh"/>
+  <text x="475" y="315" class="h">GitHub Actions</text>
+  <text x="475" y="355" class="s">npm ci · vite build</text>
+
+  <rect x="840" y="250" width="320" height="150" rx="16" class="box aws"/>
+  <text x="865" y="315" class="h">IAM deploy role</text>
+  <text x="865" y="355" class="s">OIDC · main branch only</text>
+
+  <path d="M370 325 H442" class="lineV" marker-end="url(#arrowV)"/>
+  <path d="M740 325 H832" class="lineV" marker-end="url(#arrowV)"/>
+  <text x="752" y="305" class="lbl" style="font-size:18px">OIDC</text>
+
+  <!-- S3 -->
+  <rect x="1220" y="430" width="300" height="200" rx="16" class="box aws"/>
+  <text x="1245" y="495" class="h">Amazon S3</text>
+  <text x="1245" y="535" class="s">private bucket</text>
+  <text x="1245" y="567" class="s">public access blocked</text>
+  <text x="1245" y="599" class="s">SSE encrypted</text>
+
+  <!-- IAM -> S3 sync -->
+  <path d="M1160 325 H1370 V422" class="line" marker-end="url(#arrow)"/>
+  <text x="1185" y="305" class="lbl">s3 sync</text>
+
+  <!-- SERVE lane -->
+  <text x="80" y="700" class="lane">SERVE · WORLDWIDE EDGE</text>
+
+  <rect x="80" y="725" width="290" height="150" rx="16" class="box"/>
+  <text x="105" y="790" class="h">Visitors</text>
+  <text x="105" y="830" class="s">any browser</text>
+
+  <rect x="840" y="725" width="320" height="200" rx="16" class="box aws"/>
+  <text x="865" y="790" class="h">CloudFront</text>
+  <text x="865" y="830" class="s">HTTPS · HTTP/2 + HTTP/3</text>
+  <text x="865" y="862" class="s">security headers</text>
+  <text x="865" y="894" class="s">edge cache</text>
+
+  <path d="M370 800 H832" class="line" marker-end="url(#arrow)"/>
+  <text x="520" y="780" class="lbl">HTTPS</text>
+
+  <!-- CloudFront -> S3 via OAC -->
+  <path d="M1160 825 H1370 V638" class="line" marker-end="url(#arrow)"/>
+  <text x="1185" y="805" class="lbl">OAC (SigV4)</text>
+
+  <!-- Invalidation -->
+  <path d="M1000 400 V717" class="line dash" marker-end="url(#arrow)"/>
+  <text x="1015" y="565" class="lbl">invalidate</text>
+  <text x="1015" y="593" class="lbl">cache</text>
+
+  <!-- Budgets -->
+  <rect x="1250" y="875" width="270" height="70" rx="12" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.45)" stroke-width="2"/>
+  <text x="1272" y="920" class="lbl" style="fill:#d6ccff">AWS Budgets alerts</text>
+</svg>
