@@ -62,6 +62,15 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 - Developed interactive data visualisations and reporting components (2017–2022 trends).
 - Provided strategic performance analytics for education planners.
 
+### 07. Portfolio Migration: Vercel → AWS
+- **Tech Stack:** AWS S3 · CloudFront · CloudFormation · IAM (OIDC) · GitHub Actions · AWS Budgets
+- Moved this portfolio from Vercel to a private S3 bucket served through CloudFront.
+- Defined the whole stack as infrastructure as code with CloudFormation.
+- Keyless CI/CD: GitHub Actions deploys via OIDC with a least-privilege role, no stored AWS keys.
+- HTTPS, HTTP/3, managed security headers and cache-tuned uploads.
+- Budget alerts to keep hosting costs under control.
+- Full write-up: [docs/aws-migration.md](docs/aws-migration.md)
+
 ---
 
 ## 🛠️ Technical Skills
@@ -114,18 +123,29 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 │   ├── js/
 │   │   ├── home.js            # Home page interactions (particles, cursor, sliders, ...)
 │   │   ├── certificates.js    # Certificate archive (filters, search, viewer)
-│   │   ├── effects.js         # Shared particles / cursor / tilt / reveal
-│   │   ├── main.js            # Vercel Web Analytics init
-│   │   └── analytics.js       # Vercel Web Analytics init
+│   │   └── effects.js         # Shared particles / cursor / tilt / reveal
 │   ├── data/certificates.js   # Certificate list (add new certificates here)
 │   └── assets/
 │       ├── images/            # Profile photo
 │       └── icons/aws/         # AWS service icons
-├── public/certificates/       # Certificate PDFs + preview images (served as-is)
-├── docs/                      # Source documents (not deployed)
+├── public/
+│   ├── certificates/          # Certificate PDFs + preview images (served as-is)
+│   └── projects/              # Project images (served as-is)
+├── infra/
+│   ├── portfolio-stack.yml    # CloudFormation: S3 + CloudFront + GitHub deploy role
+│   └── README.md              # AWS setup steps
+├── .github/workflows/
+│   └── deploy.yml             # Build and deploy to AWS on push to main
+├── docs/                      # Source documents + migration write-up (not deployed)
 ├── vite.config.js
 └── package.json
 ```
+
+## ☁️ Hosting
+
+The site is hosted on AWS: a private S3 bucket behind CloudFront, deployed by GitHub
+Actions on every push to `main`. See [docs/aws-migration.md](docs/aws-migration.md) for
+the architecture and [infra/README.md](infra/README.md) for setup.
 
 ## 🧑‍💻 Development
 
