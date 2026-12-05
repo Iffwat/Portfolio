@@ -38,7 +38,12 @@ role; `.github/workflows/deploy.yml` builds and uploads on every push to `main`.
 
 ## Moving off Vercel
 
-`irsyadiffwatportfolio.vercel.app` belongs to Vercel and can't point at AWS. Once the
-CloudFront site works, either delete the Vercel project, or keep it only as a
-redirect to the new URL. To use your own domain later, add an ACM certificate
-(in `us-east-1`) and `Aliases` to the distribution.
+`irsyadiffwatportfolio.vercel.app` belongs to Vercel and can't point at AWS, so the
+Vercel project is kept only as a redirect: `vercel.json` sends every path (query
+string included) to the CloudFront URL, so old links keep working. Keep the Vercel
+project linked to the repo, or the redirect stops. The redirect is temporary (307)
+on purpose, so it can be pointed at a custom domain later without browsers having
+cached the old target.
+
+To use your own domain later, add an ACM certificate (in `us-east-1`) and `Aliases`
+to the distribution, then update the destination in `vercel.json`.

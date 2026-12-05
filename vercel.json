@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://dhwsgd694q8ru.cloudfront.net/:path*",
+      "permanent": false
+    }
+  ]
+}
