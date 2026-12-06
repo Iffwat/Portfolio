@@ -67,7 +67,7 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 - Moved this portfolio from Vercel to a private S3 bucket served through CloudFront.
 - Defined the whole stack as infrastructure as code with CloudFormation.
 - Keyless CI/CD: GitHub Actions deploys via OIDC with a least-privilege role, no stored AWS keys.
-- HTTPS, HTTP/3, managed security headers and cache-tuned uploads.
+- Custom domain (irsyadiffwat.com) with a DNS-validated ACM certificate, HTTP/3 and managed security headers.
 - Budget alerts to keep hosting costs under control.
 - Full write-up: [docs/aws-migration.md](docs/aws-migration.md)
 
@@ -143,8 +143,8 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 
 ## ☁️ Hosting
 
-The site is hosted on AWS: a private S3 bucket behind CloudFront, deployed by GitHub
-Actions on every push to `main`. See [docs/aws-migration.md](docs/aws-migration.md) for
+The site is live at **https://irsyadiffwat.com**, hosted on AWS: a private S3 bucket
+behind CloudFront, deployed by GitHub Actions on every push to `main`. See [docs/aws-migration.md](docs/aws-migration.md) for
 the architecture and [infra/README.md](infra/README.md) for setup.
 
 ## 🧑‍💻 Development

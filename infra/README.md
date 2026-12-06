@@ -36,9 +36,29 @@ role; `.github/workflows/deploy.yml` builds and uploads on every push to `main`.
 3. **Deploy**: push to `main`, or run the *Deploy to AWS* workflow manually from the
    Actions tab. The site is live at the `SiteURL` output (`https://dxxxx.cloudfront.net`).
 
-## Moving off Vercel
+## Custom domain
 
-`irsyadiffwatportfolio.vercel.app` belongs to Vercel and can't point at AWS. Once the
-CloudFront site works, either delete the Vercel project, or keep it only as a
-redirect to the new URL. To use your own domain later, add an ACM certificate
-(in `us-east-1`) and `Aliases` to the distribution.
+The live site uses `irsyadiffwat.com` (registered at Cloudflare, DNS on Cloudflare).
+To set up a domain:
+
+1. Request a certificate in **us-east-1** (CloudFront only accepts certificates from
+   there) for the apex and `www`:
+
+   ```sh
+   aws acm request-certificate --region us-east-1 --validation-method DNS \
+     --domain-name example.com --subject-alternative-names www.example.com
+   ```
+
+2. Add the two validation CNAMEs from `aws acm describe-certificate` at your DNS
+   provider. On Cloudflare, set them to **DNS only**. Keep them: ACM needs them to
+   renew the certificate.
+3. Once the certificate is `ISSUED`, update the stack:
+
+   ```sh
+   aws cloudformation deploy --region ap-southeast-1 --stack-name portfolio \
+     --template-file infra/portfolio-stack.yml --capabilities CAPABILITY_IAM \
+     --parameter-overrides DomainName=example.com CertificateArn=<certificate ARN>
+   ```
+
+4. Point `@` and `www` at the `CloudFrontDomain` output with CNAME records (Cloudflare
+   flattens the apex CNAME automatically), DNS only. `www` redirects to the apex.
