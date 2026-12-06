@@ -104,7 +104,7 @@ function renderGrid() {
 function renderBundles() {
   $('cert-bundles').innerHTML = `
     <span class="bundles-label">Download complete sets</span>
-    ${Object.entries(issuers).map(([k, v]) => {
+    ${Object.entries(issuers).filter(([, v]) => v.bundle).map(([k, v]) => {
       const n = certificates.filter((c) => c.issuer === k).length;
       return `<a class="btn btn-outline hover-target" href="${esc(v.bundle)}" download>${esc(v.short)} &middot; ${n} certificates (PDF)</a>`;
     }).join('')}`;

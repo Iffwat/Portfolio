@@ -117,6 +117,7 @@
 }
 .badge-aws { background: rgba(255, 153, 0, 0.14); color: #ffb547; border: 1px solid rgba(255, 153, 0, 0.35); }
 .badge-google-cloud { background: rgba(66, 133, 244, 0.14); color: #7fb0ff; border: 1px solid rgba(66, 133, 244, 0.35); }
+.badge-ibm { background: rgba(15, 98, 254, 0.14); color: #78a9ff; border: 1px solid rgba(15, 98, 254, 0.35); }
 .cert-topics { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .cert-topics .tag, .viewer-topics .tag { font-size: 0.65rem; padding: 0.25rem 0.6rem; }
 
