@@ -22,6 +22,11 @@ export const issuers = {
     provider: 'Google Cloud · Coursera',
     bundle: '/certificates/google-cloud/google-cloud-all-certificates.pdf',
   },
+  ibm: {
+    name: 'IBM',
+    short: 'IBM',
+    provider: 'IBM SkillsBuild · Credly',
+  },
 };
 
 const aws = (slug, title, date, topics) => ({
@@ -34,6 +39,16 @@ const gcp = (slug, title, date, verifyId, topics) => ({
 });
 
 export const certificates = [
+  {
+    slug: 'ai-literacy',
+    title: 'AI Literacy',
+    date: '2026-12-06',
+    topics: ['AI/ML', 'AI Fundamentals'],
+    issuer: 'ibm',
+    type: 'Digital Badge',
+    verify: 'https://www.credly.com/go/kuDEQX5U',
+  },
+
   {
     ...gcp('cloud-digital-leader-professional', 'Google Cloud Digital Leader Training', '2026-08-06',
       'professional-cert/Z7FO5406MR8E', ['Cloud Fundamentals', 'Digital Transformation', 'Security', 'AI/ML']),
