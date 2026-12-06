@@ -105,6 +105,8 @@ sensitive): `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_CLOUDFRONT_DISTRIBUTION_ID`,
    and `CertificateArn`, and pointed `@` and `www` at the distribution (CNAME, DNS only).
    Verified HTTPS on every page, the certificate's names, HTTP→HTTPS and www→apex
    redirects, and that the original `cloudfront.net` URL still works.
+10. **Retired Vercel.** Switched the GitHub profile links to `irsyadiffwat.com` and
+    deleted the Vercel project. The old `*.vercel.app` URLs now return 404.
 
 ## 6. Decisions and trade-offs
 
@@ -118,7 +120,7 @@ sensitive): `AWS_REGION`, `AWS_S3_BUCKET`, `AWS_CLOUDFRONT_DISTRIBUTION_ID`,
 | Remove analytics | Replace with another tool | Kept the site dependency-free; CloudFront's built-in reports cover basic traffic. |
 | `ap-southeast-1` | Other regions | Closest region to Malaysia. CloudFront serves globally regardless. |
 | Domain at Cloudflare, hosting on AWS | Route 53 for both | Cloudflare sells domains at cost (cheapest renewal) and its DNS can point the apex at CloudFront through CNAME flattening. Records are DNS-only, so CloudFront stays the single CDN. |
-| Keep Vercel until the domain was live | Redirect or delete immediately | Existing links stayed valid during the move; links were switched once, to the final domain. |
+| Keep Vercel until the domain was live, then delete it | Redirect or delete immediately; keep Vercel as a permanent redirect | Existing links stayed valid during the move; links were switched once, to the final domain, and no second host is left to maintain. |
 
 ## 7. Cost and monitoring
 
@@ -148,7 +150,6 @@ Budget data refreshes a few times a day, so alerts can trail spending by several
 
 ## 9. Next steps
 
-- **Retire Vercel.** Update links on the resume and LinkedIn to
-  https://irsyadiffwat.com, then delete the Vercel project.
+- **Update remaining links.** Point the resume and LinkedIn at https://irsyadiffwat.com.
 - **Update GitHub Actions versions.** `actions/checkout`, `actions/setup-node` and
   `aws-actions/configure-aws-credentials` v4 target Node 20, which GitHub is phasing out.
