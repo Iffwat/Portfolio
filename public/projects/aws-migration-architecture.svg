@@ -76,7 +76,7 @@
 
   <rect x="80" y="725" width="290" height="150" rx="16" class="box"/>
   <text x="105" y="790" class="h">Visitors</text>
-  <text x="105" y="830" class="s">any browser</text>
+  <text x="105" y="830" class="s">irsyadiffwat.com</text>
 
   <rect x="840" y="725" width="320" height="200" rx="16" class="box aws"/>
   <text x="865" y="790" class="h">CloudFront</text>
