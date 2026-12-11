@@ -683,6 +683,7 @@
           solution:
             "Wrote a CloudFormation template for S3 (Block Public Access, encryption, Origin Access Control), CloudFront (HTTPS redirect, HTTP/2 and HTTP/3, managed security headers) and a least-privilege deploy role trusted only for this repository's main branch. The GitHub Actions workflow uploads hashed assets with a one-year immutable cache and HTML with revalidation, then invalidates CloudFront. I removed the Vercel-only analytics, verified every page on CloudFront before switching the pipeline on, and added AWS Budgets alerts at 50%, 80% and 100% of a $5 monthly limit. Finally I attached the custom domain: registered at Cloudflare, secured with a DNS-validated ACM certificate, with www redirected to the apex by a CloudFront Function.",
           gallery: [
+            { src: "/projects/aws-architecture-live.gif", caption: "Live view: deploy pipeline and visitor requests flowing through the stack" },
             { src: "/projects/aws-migration-architecture.svg", caption: "Architecture: keyless deploy pipeline and CloudFront edge delivery" },
           ],
           facts: {
