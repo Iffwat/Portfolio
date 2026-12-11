@@ -40,6 +40,15 @@ const gcp = (slug, title, date, verifyId, topics) => ({
 
 export const certificates = [
   {
+    slug: 'make-agentic-ai-work-for-you',
+    title: 'Make Agentic AI Work for You',
+    date: '2026-12-11',
+    topics: ['AI/ML', 'Agentic AI'],
+    issuer: 'ibm',
+    type: 'Digital Badge',
+    verify: 'https://www.credly.com/go/06FMvNKm',
+  },
+  {
     slug: 'ai-literacy',
     title: 'AI Literacy',
     date: '2026-12-06',
@@ -80,3 +89,13 @@ export const certificates = [
   pdf: `/certificates/${c.issuer}/${c.slug}.pdf`,
   thumb: `/certificates/thumbs/${c.slug}.jpg`,
 }));
+
+/**
+ * Digital badges / stickers (square artwork, no PDF).
+ * Images live in /public/badges/<slug>.jpg (1000×1000).
+ */
+export const badges = [
+  { slug: 'ibm-rise-of-multiagent-systems', title: 'The Rise of Multiagent Systems', issuer: 'ibm', topics: ['Agentic AI', 'Multiagent Systems'] },
+  { slug: 'ibm-intro-to-rag', title: 'Introduction to Retrieval-Augmented Generation', issuer: 'ibm', topics: ['AI/ML', 'RAG'] },
+  { slug: 'ibm-unleashing-ai-agents', title: 'Unleashing the Power of AI Agents', issuer: 'ibm', topics: ['Agentic AI', 'AI Agents'] },
+].map((b) => ({ ...b, img: `/badges/${b.slug}.jpg` }));
