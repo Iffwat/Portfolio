@@ -1,5 +1,5 @@
 import { initEffects, observeReveals } from './effects.js';
-import { certificates, issuers } from '../data/certificates.js';
+import { certificates, issuers, badges } from '../data/certificates.js';
 
 initEffects();
 
@@ -104,10 +104,26 @@ function renderGrid() {
 function renderBundles() {
   $('cert-bundles').innerHTML = `
     <span class="bundles-label">Download complete sets</span>
-    ${Object.entries(issuers).map(([k, v]) => {
+    ${Object.entries(issuers).filter(([, v]) => v.bundle).map(([k, v]) => {
       const n = certificates.filter((c) => c.issuer === k).length;
       return `<a class="btn btn-outline hover-target" href="${esc(v.bundle)}" download>${esc(v.short)} &middot; ${n} certificates (PDF)</a>`;
     }).join('')}`;
+}
+
+/* ---------- Badges ---------- */
+function renderBadges() {
+  if (!badges.length) { $('badges-section').hidden = true; return; }
+  $('badge-grid').innerHTML = badges.map((b) => `
+    <article class="badge-card glass-panel reveal">
+      <a class="badge-media hover-target" href="${esc(b.img)}" target="_blank" rel="noopener" aria-label="View ${esc(b.title)} badge">
+        <img src="${esc(b.img)}" alt="${esc(b.title)} badge" loading="lazy" width="1000" height="1000" />
+      </a>
+      <div class="badge-body">
+        <span class="cert-badge badge-${esc(b.issuer)}">${esc(issuers[b.issuer].short)}</span>
+        <h3 class="badge-title">${esc(b.title)}</h3>
+        <div class="cert-topics">${b.topics.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      </div>
+    </article>`).join('');
 }
 
 /* ---------- Viewer ---------- */
@@ -175,6 +191,7 @@ renderFeatured();
 renderFilters();
 applyFilters();
 renderBundles();
+renderBadges();
 observeReveals();
 
 // Deep link: certificates.html#amazon-ec2 opens that certificate
