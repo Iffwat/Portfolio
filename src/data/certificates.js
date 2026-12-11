@@ -97,4 +97,5 @@ export const certificates = [
 export const badges = [
   { slug: 'ibm-rise-of-multiagent-systems', title: 'The Rise of Multiagent Systems', issuer: 'ibm', topics: ['Agentic AI', 'Multiagent Systems'] },
   { slug: 'ibm-intro-to-rag', title: 'Introduction to Retrieval-Augmented Generation', issuer: 'ibm', topics: ['AI/ML', 'RAG'] },
+  { slug: 'ibm-unleashing-ai-agents', title: 'Unleashing the Power of AI Agents', issuer: 'ibm', topics: ['Agentic AI', 'AI Agents'] },
 ].map((b) => ({ ...b, img: `/badges/${b.slug}.jpg` }));
