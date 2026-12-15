@@ -33,10 +33,17 @@ Parameters:
     Description: >
       ACM certificate in us-east-1 covering DomainName and www.DomainName.
       Required when DomainName is set.
+  WebACLArn:
+    Type: String
+    Default: ""
+    Description: >
+      Optional AWS WAF web ACL (scope CLOUDFRONT, in us-east-1) to attach to the
+      distribution. Required by the CloudFront flat-rate pricing plan; see infra/README.md.
 
 Conditions:
   CreateOIDCProvider: !Equals [!Ref CreateGitHubOIDCProvider, "true"]
   HasDomain: !Not [!Equals [!Ref DomainName, ""]]
+  HasWebACL: !Not [!Equals [!Ref WebACLArn, ""]]
 
 Resources:
   SiteBucket:
@@ -100,6 +107,7 @@ Resources:
       DistributionConfig:
         Enabled: true
         Comment: Portfolio
+        WebACLId: !If [HasWebACL, !Ref WebACLArn, !Ref AWS::NoValue]
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: PriceClass_All

@@ -62,3 +62,39 @@ To set up a domain:
 
 4. Point `@` and `www` at the `CloudFrontDomain` output with CNAME records (Cloudflare
    flattens the apex CNAME automatically), DNS only. `www` redirects to the apex.
+
+## DDoS and cost protection (CloudFront flat-rate plan)
+
+The S3 bucket is private (Origin Access Control only), so it can't be hit directly.
+CloudFront is the public edge, and it is on the **CloudFront flat-rate Free plan**:
+WAF and DDoS protection are included, and traffic spikes or attacks cause no overage
+charges (over the 1M requests / 100 GB monthly allowance, delivery may slow instead).
+
+The plan requires a WAF web ACL attached to the distribution. A CLOUDFRONT-scope
+web ACL must live in us-east-1, so it is created outside this stack and passed in
+through the `WebACLArn` parameter:
+
+1. Create the web ACL (`portfolio-web-acl`, us-east-1, scope CLOUDFRONT) with three
+   rules, keeping within the Free plan's rule limit:
+   - `rate-limit-per-ip`: block an IP over 1000 requests in 5 minutes
+   - `AWSManagedRulesAmazonIpReputationList`
+   - `AWSManagedRulesKnownBadInputsRuleSet`
+2. Attach it through the stack:
+
+   ```sh
+   aws cloudformation deploy --region ap-southeast-1 --stack-name portfolio \
+     --template-file infra/portfolio-stack.yml --capabilities CAPABILITY_IAM \
+     --parameter-overrides WebACLArn=<web ACL ARN>
+   ```
+
+3. Subscribe the distribution and web ACL to the plan:
+
+   ```sh
+   aws pricing-plan-manager create-subscription --region us-east-1 \
+     --plan-family CloudFront --plan-tier FREE \
+     --resource-arns <distribution ARN> <web ACL ARN>
+   ```
+
+The web ACL must stay attached while the plan is active: don't deploy the stack with
+an empty `WebACLArn`. Check the plan with
+`aws pricing-plan-manager list-subscriptions --region us-east-1`.
