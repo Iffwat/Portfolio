@@ -36,6 +36,21 @@ role; `.github/workflows/deploy.yml` builds and uploads on every push to `main`.
 3. **Deploy**: push to `main`, or run the *Deploy to AWS* workflow manually from the
    Actions tab. The site is live at the `SiteURL` output (`https://dxxxx.cloudfront.net`).
 
+## Deploy order and old assets
+
+Vite gives JS/CSS/images hashed names (`main-C92MWllQ.js`), and every HTML page
+points at the exact hashes from its own build. So the workflow:
+
+1. uploads the new `assets/` **first**, without deleting the old ones,
+2. then uploads the HTML, which now only references files that already exist,
+3. invalidates CloudFront, and
+4. prunes old assets only once no recent deploy uses them. Each deploy writes the
+   list of its assets to `.deploy/asset-manifests/<time>-<sha>.txt`, and assets
+   named by the last 3 deploys or any deploy in the last 7 days are kept.
+
+That way a visitor with an old page open, an edge still serving cached HTML before
+the invalidation lands, or a rollback to an earlier commit never hits a missing bundle.
+
 ## Custom domain
 
 The live site uses `irsyadiffwat.com` (registered at Cloudflare, DNS on Cloudflare).
