@@ -832,6 +832,44 @@
               <a class="project-detail-link hover-target" href="project-detail.html?project=aws-migration">View details →</a>
             </div>
           </div>
+
+          <!-- Card 8: Personal Finance Insights -->
+          <div class="project-card glass-panel tilt-element hover-target">
+            <div class="project-visual">
+              <div class="slider-wrapper">
+                <img src="/projects/finance/home.jpg" alt="Home page with money in, money out and budget alerts (demo data)" class="slide" loading="lazy"/>
+                <img src="/projects/finance/overview.jpg" alt="Overview page listing categorised transactions (demo data)" class="slide" loading="lazy"/>
+                <img src="/projects/finance/expenses.jpg" alt="Expenses page comparing the month with usual spending (demo data)" class="slide" loading="lazy"/>
+                <img src="/projects/finance/savings.jpg" alt="Savings page with balance, savings rate and advice (demo data)" class="slide" loading="lazy"/>
+                <img src="/projects/finance/budgets.jpg" alt="Budgets page with monthly targets and progress (demo data)" class="slide" loading="lazy"/>
+              </div>
+              <button type="button" class="slider-btn prev hover-target" onclick="moveSlide(this,-1,event)">&#10094;</button>
+              <button type="button" class="slider-btn next hover-target" onclick="moveSlide(this,1,event)">&#10095;</button>
+              <div class="slider-dots">
+                <span class="dot active hover-target" onclick="currentSlide(this,0,event)"></span>
+                <span class="dot hover-target" onclick="currentSlide(this,1,event)"></span>
+                <span class="dot hover-target" onclick="currentSlide(this,2,event)"></span>
+                <span class="dot hover-target" onclick="currentSlide(this,3,event)"></span>
+                <span class="dot hover-target" onclick="currentSlide(this,4,event)"></span>
+              </div>
+            </div>
+            <span class="project-type">Personal Project &middot; Data &amp; Finance</span>
+            <h3 class="project-name">08. Personal Finance Insights</h3>
+            <ul class="project-bullets">
+              <li>Imports Maybank PDF statements and CSV, Excel or OFX exports.</li>
+              <li>Categorises transactions with editable rules and manual overrides.</li>
+              <li>Budgets, savings goals, recurring payments and month-end forecasts.</li>
+              <li>Malaysian tax relief checklist, Selangor zakat estimate and KWSP projection.</li>
+              <li>Runs locally, so financial data stays on your own computer.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">SQLite</span><span class="tag">Docker</span>
+            </div>
+            <div class="project-actions">
+              <a class="project-detail-link hover-target" href="project-detail.html?project=finance">View details →</a>
+              <a class="project-detail-link hover-target" href="https://github.com/Iffwat/personal-finance-insights" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

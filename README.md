@@ -71,6 +71,14 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 - Budget alerts to keep hosting costs under control.
 - Full write-up: [docs/aws-migration.md](docs/aws-migration.md)
 
+### 08. Personal Finance Insights
+- **Tech Stack:** Python · Streamlit · Pandas · Plotly · SQLite · Docker
+- Imports Maybank PDF statements and CSV, Excel or OFX exports.
+- Rule-based categorisation with budgets, goals, recurring payments and forecasts.
+- Malaysian tax relief checklist, Selangor zakat estimate and KWSP projection.
+- Runs locally, so financial data stays on the user's computer.
+- Source: [github.com/Iffwat/personal-finance-insights](https://github.com/Iffwat/personal-finance-insights)
+
 ---
 
 ## 🛠️ Technical Skills
