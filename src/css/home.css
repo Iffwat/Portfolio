@@ -427,7 +427,7 @@ nav.scrolled {
 .project-name { font-size: 1.4rem; margin-bottom: 0.75rem; }
 .project-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.project-actions { margin-top: 2rem; display: flex; align-items: center; }
+.project-actions { margin-top: 2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
 .project-detail-link {
   position: relative; z-index: 2;
   display: inline-flex; align-items: center; gap: 0.5rem;

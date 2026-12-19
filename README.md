@@ -77,6 +77,7 @@ Currently, I'm expanding my expertise in AWS, containerization, CI/CD, and infra
 - Rule-based categorisation with budgets, goals, recurring payments and forecasts.
 - Malaysian tax relief checklist, Selangor zakat estimate and KWSP projection.
 - Runs locally, so financial data stays on the user's computer.
+- Source: [github.com/Iffwat/personal-finance-insights](https://github.com/Iffwat/personal-finance-insights)
 
 ---
 
