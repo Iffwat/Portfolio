@@ -702,6 +702,35 @@
           ],
           tech: ["AWS", "S3", "CloudFront", "CloudFormation", "IAM", "OIDC", "ACM", "Cloudflare DNS", "GitHub Actions", "AWS Budgets", "Vite"],
         },
+        finance: {
+          type: "Personal Project",
+          title: "Personal Finance Insights",
+          lead: "A local-first web app that turns bank statements into a clear picture of income, spending, savings and Malaysian financial obligations.",
+          overview:
+            "Upload a statement and the app parses, de-duplicates and categorises every transaction, then presents it across dashboard, planning, tax and claims pages. It covers budgets, goals, recurring payments, work claims, LHDN tax relief, Selangor zakat and a KWSP projection. The screenshots use made-up demo data.",
+          problem:
+            "Bank statements are long PDFs that do not show where money goes, and generic budgeting apps do not handle Maybank statement layouts, own-account transfers, zakat or Malaysian tax reliefs.",
+          solution:
+            "I built a Streamlit app with separate parsing, analysis, storage and interface layers. PDF text is extracted with pdfplumber, rule-based categorisation can be corrected by the user, and everything is stored in a local SQLite database, so no statement data is sent to a server.",
+          gallery: [
+            { src: "/projects/finance/home.jpg", caption: "Home page with money in, money out and budget alerts (demo data)" },
+            { src: "/projects/finance/overview.jpg", caption: "Overview page listing categorised transactions (demo data)" },
+            { src: "/projects/finance/expenses.jpg", caption: "Expenses page comparing the month with usual spending (demo data)" },
+            { src: "/projects/finance/savings.jpg", caption: "Savings page with balance, savings rate and advice (demo data)" },
+            { src: "/projects/finance/budgets.jpg", caption: "Budgets page with monthly targets and progress (demo data)" },
+          ],
+          facts: {
+            Role: "Developer",
+            Interface: "Streamlit + Plotly",
+            Storage: "Local SQLite",
+          },
+          metrics: [
+            ["20+", "pages from dashboards to tax and zakat"],
+            ["4", "statement formats: PDF, CSV, Excel, OFX/QFX"],
+            ["100%", "local: statement data stays on your computer"],
+          ],
+          tech: ["Python", "Streamlit", "Pandas", "Plotly", "SQLite", "pdfplumber", "fpdf2", "Docker"],
+        },
         registration: {
           type: "Web Application",
           title: "Competition Registration System",
