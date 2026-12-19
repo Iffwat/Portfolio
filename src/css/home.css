@@ -555,7 +555,11 @@ nav.scrolled {
 /* Message field grows so the form card fills its column (no empty block under the button) */
 .form-group-grow { flex:1; }
 .form-group-grow .form-textarea { flex:1; height:auto; min-height:140px; }
-.contact-form .btn { align-self:flex-start; }
+.form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem 1rem; }
+.contact-form .btn:disabled { opacity:0.6; }
+.form-status { flex:1 1 12rem; margin:0; font-size:0.85rem; }
+.form-status.success { color:var(--accent-cyan); }
+.form-status.error { color:#f87171; }
 .contact-link-icon svg { width:18px; height:18px; }
 
 /* Keep section headings clear of the fixed nav when jumping via #anchors */
