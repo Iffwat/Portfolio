@@ -262,3 +262,40 @@ function currentSlide(dotEl, index, event) {
 // Exposed globally for the inline onclick handlers in index.html
 window.moveSlide = moveSlide;
 window.currentSlide = currentSlide;
+
+/* ============================================================
+   13. CONTACT FORM (send without leaving the page)
+============================================================ */
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  const button = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector('.form-status');
+  const label  = button.textContent;
+  const show = (text, type = '') => {
+    status.textContent = text;
+    status.className = `form-status ${type}`;
+  };
+
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    show('');
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      contactForm.reset();
+      show('\u2713 Message delivered. Thank you, I\u2019ll get back to you soon.', 'success');
+    } catch {
+      show('Sorry, your message could not be sent. Please try again or email me directly.', 'error');
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+}
